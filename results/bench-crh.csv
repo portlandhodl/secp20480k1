@@ -1,0 +1,25 @@
+curve,op,median_ns,iters
+secp256k1,CRH generator derivation (one-off),644895,1
+secp256k1,CRH compression (91 B block),348071,42038
+secp256k1,CRH hash, short message (1 block),203056,72884
+secp256k1,CRH hash, 182 B (3 blocks),1047951,14154
+secp256k1,ECDSA sign (SHA-512),181735,81520
+secp256k1,ECDSA verify (SHA-512),259223,57169
+secp256k1,ECDSA-CRH sign,386525,38329
+secp256k1,ECDSA-CRH verify,475674,31244
+secp2048k1-dryrun,CRH generator derivation (one-off),16984799,1
+secp2048k1-dryrun,CRH compression (763 B block),21861177,685
+secp2048k1-dryrun,CRH hash, short message (1 block),12777935,1173
+secp2048k1-dryrun,CRH hash, 1526 B (3 blocks),65930812,228
+secp2048k1-dryrun,ECDSA sign (SHA-512),12491080,1199
+secp2048k1-dryrun,ECDSA verify (SHA-512),17006381,882
+secp2048k1-dryrun,ECDSA-CRH sign,25365099,590
+secp2048k1-dryrun,ECDSA-CRH verify,30068419,498
+secp20480k1,CRH generator derivation (one-off),6126196312,1
+secp20480k1,CRH compression (7675 B block),8190020058,3
+secp20480k1,CRH hash, short message (1 block),4832077033,4
+secp20480k1,CRH hash, 15350 B (3 blocks),24622054801,3
+secp20480k1,ECDSA sign (SHA-512),4832928776,4
+secp20480k1,ECDSA verify (SHA-512),6535356994,3
+secp20480k1,ECDSA-CRH sign,9606154107,3
+secp20480k1,ECDSA-CRH verify,11357665269,3

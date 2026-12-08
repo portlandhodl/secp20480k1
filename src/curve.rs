@@ -305,6 +305,11 @@ impl Curve {
         self.multi(&self.expand_glv(&[(k1.clone(), p1.clone()), (k2.clone(), p2.clone())]))
     }
 
+    /// Σ k_i P_i for arbitrary non-negative scalars, GLV-split when available.
+    pub fn msm(&self, terms: &[(Integer, Affine)]) -> Jac {
+        self.multi(&self.expand_glv(terms))
+    }
+
     fn expand_glv(&self, terms: &[(Integer, Affine)]) -> Vec<(Integer, Affine)> {
         let Some(g) = &self.glv else { return terms.to_vec() };
         let mut out = vec![];
@@ -408,7 +413,7 @@ impl Curve {
     }
 
     /// Deterministic nonce: expand SHA-512(tag || ctr || d || H(m)) to nlen+16 bytes, reduce to [1, n-1].
-    fn nonce(&self, d: &Integer, e: &Integer, attempt: u32) -> Integer {
+    fn nonce(&self, tag: &[u8], d: &Integer, e: &Integer, attempt: u32) -> Integer {
         let need = self.nlen() + 16;
         let db = be_bytes(d);
         let eb = be_bytes(e);
@@ -416,7 +421,7 @@ impl Curve {
         let mut ctr: u32 = 0;
         while out.len() < need {
             let mut h = Sha512::new();
-            h.update(b"secpk1-ecdsa-nonce");
+            h.update(tag);
             h.update(attempt.to_be_bytes());
             h.update(ctr.to_be_bytes());
             h.update((db.len() as u32).to_be_bytes());
@@ -430,9 +435,20 @@ impl Curve {
     }
 
     pub fn sign(&self, d: &Integer, msg: &[u8]) -> (Integer, Integer) {
-        let e = self.hash_msg(msg);
+        self.sign_e(d, &self.hash_msg(msg), b"secpk1-ecdsa-nonce")
+    }
+
+    pub fn verify(&self, q: &Affine, msg: &[u8], r: &Integer, s: &Integer) -> bool {
+        self.verify_e(q, &self.hash_msg(msg), r, s)
+    }
+
+    /// ECDSA over an already-computed message representative e (any non-negative integer;
+    /// it is used mod n). `nonce_tag` domain-separates the deterministic nonce.
+    pub fn sign_e(&self, d: &Integer, e: &Integer, nonce_tag: &[u8]) -> (Integer, Integer) {
+        let e_in = e;
+        let e = Integer::from(e % &self.n);
         for attempt in 0.. {
-            let k = self.nonce(d, &e, attempt);
+            let k = self.nonce(nonce_tag, d, e_in, attempt);
             let rp = self.to_affine(&self.mul(&k, &self.g())).unwrap();
             let r = Integer::from(&rp.x % &self.n);
             if r == 0 {
@@ -452,11 +468,11 @@ impl Curve {
         unreachable!()
     }
 
-    pub fn verify(&self, q: &Affine, msg: &[u8], r: &Integer, s: &Integer) -> bool {
+    pub fn verify_e(&self, q: &Affine, e: &Integer, r: &Integer, s: &Integer) -> bool {
         if *r <= 0 || *r >= self.n || *s <= 0 || *s >= self.n || !self.is_on_curve(q) {
             return false;
         }
-        let e = self.hash_msg(msg);
+        let e = Integer::from(e % &self.n);
         let w = Integer::from(s.invert_ref(&self.n).unwrap());
         let u1 = e * &w % &self.n;
         let u2 = Integer::from(r * &w) % &self.n;
