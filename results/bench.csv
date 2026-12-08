@@ -1,0 +1,47 @@
+curve,op,median_ns,iters
+secp256k1,field mul,81,100000
+secp256k1,field sqr,80,100000
+secp256k1,field inv,571,100000
+secp256k1,field sqrt,5882,100000
+secp256k1,point dbl (Jacobian),852,100000
+secp256k1,point add (mixed),1002,100000
+secp256k1,point add (Jacobian),1133,100000
+secp256k1,decompress point,6062,100000
+secp256k1,k*G, plain wNAF (no GLV),263942,56293
+secp256k1,k*G, GLV + wNAF,179571,82524
+secp256k1,keygen (k*G),182568,81371
+secp256k1,ECDH (validate + k*Q + SHA-512),181716,81583
+secp256k1,ECDSA sign,180153,82112
+secp256k1,ECDSA verify,256499,57892
+secp2048k1-dryrun,field mul,1112,100000
+secp2048k1-dryrun,field sqr,1012,100000
+secp2048k1-dryrun,field inv,5931,100000
+secp2048k1-dryrun,field sqrt,1776020,8397
+secp2048k1-dryrun,point dbl (Jacobian),7674,100000
+secp2048k1-dryrun,point add (mixed),12253,100000
+secp2048k1-dryrun,point add (Jacobian),13405,100000
+secp2048k1-dryrun,decompress point,1774768,8398
+secp2048k1-dryrun,k*G, plain wNAF (no GLV),20332718,737
+secp2048k1-dryrun,k*G, GLV + wNAF,12601112,1189
+secp2048k1-dryrun,keygen (k*G),12635508,1187
+secp2048k1-dryrun,ECDH (validate + k*Q + SHA-512),12629597,1185
+secp2048k1-dryrun,ECDSA sign,12658581,1183
+secp2048k1-dryrun,ECDSA verify,17224571,870
+secp20480k1,field mul,45617,100000
+secp20480k1,field sqr,41058,100000
+secp20480k1,field inv,240347,61745
+secp20480k1,field sqrt,684597222,22
+secp20480k1,point dbl (Jacobian),301514,49312
+secp20480k1,point add (mixed),490243,30367
+secp20480k1,point add (Jacobian),536571,27773
+secp20480k1,decompress point,683296818,22
+secp20480k1,k*G, plain wNAF (no GLV),7946392217,3
+secp20480k1,k*G, GLV + wNAF,4817861865,4
+secp20480k1,keygen (k*G),4816705812,4
+secp20480k1,ECDH (validate + k*Q + SHA-512),4816634909,4
+secp20480k1,ECDSA sign,4828609939,4
+secp20480k1,ECDSA verify,6527978879,3
+k256 (optimised),keygen (k*G),18405,100000
+k256 (optimised),ECDH (validate + k*Q + SHA-512),37281,100000
+k256 (optimised),ECDSA sign,23886,100000
+k256 (optimised),ECDSA verify,43432,100000

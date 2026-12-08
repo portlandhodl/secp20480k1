@@ -1,0 +1,16 @@
+p bits = 2048, n bits = 2048, trace bits = 1024
+p mod 4 = 3, p mod 3 = 1
+primality (BPSW + 26 random-base Miller-Rabin): p Probably, n Probably [242.255353ms]
+b = 3 (smallest b ≥ 1 with #E = n) [466.204338ms]
+G derived and n*G = O verified [33.823436ms]
+embedding degree > 20000: true [36.033663ms]
+anomalous (n = p): false; trace t != 1: true
+quadratic twist order: small factors (< 2^20) = [3, 7, 7], remaining cofactor 2041 bits
+GLV: beta (order 3 in F_p), lambda (order 3 mod n) verified, lambda*G = (beta*Gx, Gy) [71.294074ms]
+
+p: 2048 bits, 0xffffffffffffffff…5aece5491f61930b, sha256(be bytes) = 0d74e3c91fa84c5a1f462268b1d504636c3d6f5b2f19b6278d5e633bc6a11a44
+n: 2048 bits, 0xffffffffffffffff…ffc9bc98350e4511, sha256(be bytes) = cdc061f0ef67c1fd73755b55b60ce8c42ca368085fe8178f5ddc3debe57780ca
+gx: 2047 bits, 0x6575eee030d6c529…d1925766142bdcc2, sha256(be bytes) = 6e4f4da908c86636161aefe47ddf80c3e56bb5ae1d1c7464933a629329d28d29
+gy: 2048 bits, 0xe8eccde888d99939…a761a88e004df938, sha256(be bytes) = 7ee83d9948f730531a951a9cef1bef1ef96c78cc35aa13c582dee1ed8ffb8c4f
+beta: 2047 bits, 0x42c6433c460bbb68…3bd6030fb00abce3, sha256(be bytes) = 814f46f3f73599c63822f957468a679bfb7df3fa4af9a3efa708e2cb60528116
+lambda: 2048 bits, 0xa66732e1dba25a84…bc8fa1b4b40f3ce3, sha256(be bytes) = d07dfa60d9a2276332434d17d027d481c8b9fc482d65926dfb96bf9c2b087dbf

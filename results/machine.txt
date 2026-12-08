@@ -1,0 +1,2 @@
+Model name:                              AMD Ryzen 5 7600X 6-Core Processor
+ 04:31:03 up 10 days,  4:39,  1 user,  load average: 2.07, 8.11, 11.68
