@@ -6,7 +6,7 @@ reproducible parameter search, a reference implementation in Rust, and
 benchmarks.
 
 Full specification and benchmark write-up:
-<https://claude.ai/artifact/SSLzy9CA5UrmoRCi8Xvs9s>
+<https://claude.ai/artifact/59nqyYZJPn15ZH8x1js93W>
 
 > **Not for production.** The arithmetic is variable-time (GMP via `rug`), so
 > it leaks secrets through timing. `p` and `n` are probable primes (they pass
