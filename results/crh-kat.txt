@@ -1,17 +1,25 @@
-== secp256k1 : C=31 S=33 B=91 bytes; generators derived in 422.98µs
+== secp256k1 : C=31 S=33 B=91 bytes; generators derived in 404.39µs
    G1 = (0xc1c4688de24a01da…, parity 0)
    G2 = (0x69ddd53255059b3d…, parity 0)
    G3 = (0x179c23105d35898a…, parity 0)
    G4 = (0xa393567406e36a68…, parity 0)
    CRH("") = 0377b84cbf17f28c…80e29414d2b2c0fd (33 bytes), SHA-256 = 85277d0d810008d06f3b2afce45a222d0c3e84fd0627def0cb02a0ed9501ba98
    CRH("abc") = 03aa7f22757a3da9…e3e48079bd2e142e (33 bytes), SHA-256 = df545c5b25bb2b35cb244bd16c043a6b85e4a2fdbb9a2bdd3422abfadc54b551
-   ok (7.98ms)
-== secp20480k1 : C=2559 S=2561 B=7675 bytes; generators derived in 4.23s
+   ok (7.64ms)
+== secp2048k1-dryrun : C=255 S=257 B=763 bytes; generators derived in 8.97ms
+   G1 = (0xd5288b6e878d93c0…, parity 0)
+   G2 = (0x5f1f0fe68e23a200…, parity 0)
+   G3 = (0xe95256204239b9f3…, parity 0)
+   G4 = (0x996d55a70843080d…, parity 0)
+   CRH("") = 03b057242ca92119…bab4df6525b03f76 (257 bytes), SHA-256 = deb97ae7ec888c4a5f46f2f319a1d4dfc337f74c9b78239f51dfa92ecf54ae26
+   CRH("abc") = 034607873cd9b02e…734cc4c0b6124ba5 (257 bytes), SHA-256 = 24bef22341518796a28cc97ff3cbaf3efbabb73484a083ffd495b3a0cb2e66ac
+   ok (424.71ms)
+== secp20480k1 : C=2559 S=2561 B=7675 bytes; generators derived in 4.09s
    G1 = (0x2b461080f61f788c…, parity 0)
    G2 = (0x98e06b93bbb580a1…, parity 0)
    G3 = (0x6137a7ea1a9ae8d8…, parity 0)
    G4 = (0x422c5d4a8f82524d…, parity 0)
    CRH("") = 032c78b0ac246231…103207d70bc34d6e (2561 bytes), SHA-256 = ae67af12da752cc512623369e0114c322e8adfb6b69eeb2374ce66bfafbb2caf
    CRH("abc") = 03b016b1bc71a570…dfcdbdbcb5573557 (2561 bytes), SHA-256 = 40b38939ec623c70b4d1a80827e07f754a1ce1d07c29c8f3e24bbc52bc0e6eef
-   ok (167.59s)
+   ok (161.69s)
 CRH tests ok
